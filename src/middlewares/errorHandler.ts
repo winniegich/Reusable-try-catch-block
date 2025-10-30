@@ -1,0 +1,15 @@
+// src/middlewares/errorHandler.ts
+import { type Request, type Response, type NextFunction } from "express";
+
+export function errorHandler(
+  err: any,
+  req: Request,
+  res: Response,
+  next: NextFunction
+) {
+  console.error("Error:", err);
+
+  res.status(err.status || 500).json({
+    message: err.message || "Internal Server Error",
+  });
+}
